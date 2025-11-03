@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abstract Writing Learning Quiz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .quiz-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 800px;
+            width: 100%;
+            padding: 40px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #333;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+        
+        .progress-bar {
+            background: #e0e0e0;
+            border-radius: 10px;
+            height: 20px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+        
+        .question-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+        
+        .question-number {
+            color: #667eea;
+            font-weight: bold;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+        
+        .question-text {
+            color: #333;
+            font-size: 1.2em;
+            font-weight: 500;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .option {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+        
+        .option:hover {
+            border-color: #667eea;
+            transform: translateX(5px);
+        }
+        
+        .option.selected {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+        
+        .option.correct {
+            border-color: #10b981;
+            background: #d1fae5;
+        }
+        
+        .option.incorrect {
+            border-color: #ef4444;
+            background: #fee2e2;
+        }
+        
+        .option.disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+        
+        .feedback {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            display: none;
+        }
+        
+        .feedback.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+        
+        .feedback.correct {
+            background: #d1fae5;
+            border-left: 4px solid #10b981;
+        }
+        
+        .feedback.incorrect {
+            background: #fee2e2;
+            border-left: 4px solid #ef4444;
+        }
+        
+        .feedback-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .feedback.correct .feedback-title {
+            color: #047857;
+        }
+        
+        .feedback.incorrect .feedback-title {
+            color: #dc2626;
+        }
+        
+        .feedback-text {
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        button {
+            flex: 1;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #333;
+        }
+        
+        .btn-secondary:hover {
+            background: #d0d0d0;
+        }
+        
+        .results {
+            text-align: center;
+            display: none;
+        }
+        
+        .results.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+        
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 30px auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        
+        .score-number {
+            font-size: 3em;
+            font-weight: bold;
+        }
+        
+        .score-label {
+            font-size: 1em;
+            opacity: 0.9;
+        }
+        
+        .results-message {
+            font-size: 1.3em;
+            color: #333;
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .quiz-container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.5em;
+            }
+            
+            .question-text {
+                font-size: 1em;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="quiz-container">
+        <div class="header">
+            <h1>📝 Abstract Writing Quiz</h1>
+            <p class="subtitle">Test your knowledge and learn about writing effective abstracts</p>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar">0%</div>
+        </div>
+        
+        <div id="quizContent"></div>
+        
+        <div class="results" id="results">
+            <h2>Quiz Complete! 🎉</h2>
+            <div class="score-circle">
+                <div class="score-number" id="finalScore">0%</div>
+                <div class="score-label">Score</div>
+            </div>
+            <div class="results-message" id="resultsMessage"></div>
+            <button class="btn-primary" onclick="restartQuiz()">Try Again</button>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                question: "What are the two main purposes of an abstract?",
+                options: [
+                    "Entertainment and persuasion",
+                    "Selection and indexing",
+                    "Citation and reference",
+                    "Introduction and conclusion"
+                ],
+                correct: 1,
+                explanation: "Abstracts serve two key purposes: (1) Selection - helping readers quickly decide if the work is relevant, and (2) Indexing - helping databases and search engines catalog and find your work."
+            },
+            {
+                question: "Which type of abstract includes methods, results, and conclusions?",
+                options: [
+                    "Descriptive abstract",
+                    "Highlight abstract",
+                    "Informative abstract",
+                    "Critical abstract"
+                ],
+                correct: 2,
+                explanation: "Informative abstracts provide a complete summary including background, purpose, methods, key findings, and conclusions. They're designed to substitute for reading the full text."
+            },
+            {
+                question: "True or False: Descriptive abstracts report specific results and detailed conclusions.",
+                options: [
+                    "True",
+                    "False"
+                ],
+                correct: 1,
+                explanation: "False! Descriptive abstracts briefly describe the topic, scope, and purpose but do NOT report specific results or detailed conclusions. They're more like an outline in sentence form."
+            },
+            {
+                question: "What is the typical word count range for an informative abstract?",
+                options: [
+                    "50-75 words",
+                    "150-250 words",
+                    "300-400 words",
+                    "500+ words"
+                ],
+                correct: 1,
+                explanation: "Informative abstracts typically range from 150-250 words, or about 10% of the full paper's length. This gives enough space to cover all key elements while remaining concise."
+            },
+            {
+                question: "Which of these is NOT one of the five core questions an informative abstract should answer?",
+                options: [
+                    "What is this about?",
+                    "Who funded this research?",
+                    "How was it done?",
+                    "Why does it matter?"
+                ],
+                correct: 1,
+                explanation: "The five core questions are: (1) What is this about? (2) Why was it done? (3) How was it done? (4) What was found? (5) Why does it matter? Funding information is typically not included in the abstract."
+            },
+            {
+                question: "When should you typically write the abstract?",
+                options: [
+                    "Before starting the research",
+                    "At the very beginning of writing",
+                    "After completing the full paper",
+                    "During the literature review"
+                ],
+                correct: 2,
+                explanation: "Most experts recommend writing the abstract AFTER completing the full paper. This ensures you can accurately summarize all elements of your finished work."
+            },
+            {
+                question: "In a research abstract, which verb tense is commonly used to describe what was done and found?",
+                options: [
+                    "Future tense",
+                    "Present tense",
+                    "Past tense",
+                    "Conditional tense"
+                ],
+                correct: 2,
+                explanation: "Past tense is commonly used to describe what was done and what was found in the study ('The study investigated...', 'Results showed...'). Present tense may be used for conclusions."
+            },
+            {
+                question: "Should an abstract include formal citations to other works?",
+                options: [
+                    "Yes, always cite all sources",
+                    "No, unless directly responding to a specific study",
+                    "Yes, but only in the methods section",
+                    "No, citations are never allowed"
+                ],
+                correct: 1,
+                explanation: "Generally, abstracts should avoid formal citations because they need to be self-contained. Citations may be included only if the paper is directly responding to a specific study or theorist."
+            },
+            {
+                question: "A weak abstract often fails to include which critical element?",
+                options: [
+                    "The author's biography",
+                    "Acknowledgments",
+                    "Actual results or main findings",
+                    "References to future research"
+                ],
+                correct: 2,
+                explanation: "Many weak abstracts promise that 'results will be discussed' without actually stating what was found. A strong informative abstract must include the key findings or main argument."
+            },
+            {
+                question: "In which field would you most likely find abstracts with labeled sections like 'Background,' 'Methods,' 'Results,' and 'Conclusions'?",
+                options: [
+                    "Creative writing",
+                    "Medicine and health sciences",
+                    "Philosophy",
+                    "Art history"
+                ],
+                correct: 1,
+                explanation: "Medicine and some engineering journals often use structured abstracts with labeled sections following the IMRaD pattern (Introduction, Methods, Results, and Discussion)."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let selectedAnswer = null;
+        let answered = false;
+
+        function loadQuestion() {
+            const question = quizData[currentQuestion];
+            const content = document.getElementById('quizContent');
+            
+            content.innerHTML = `
+                <div class="question-card">
+                    <div class="question-number">Question ${currentQuestion + 1} of ${quizData.length}</div>
+                    <div class="question-text">${question.question}</div>
+                    <div class="options" id="options">
+                        ${question.options.map((option, index) => `
+                            <div class="option" onclick="selectAnswer(${index})" data-index="${index}">
+                                ${option}
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="feedback" id="feedback"></div>
+                    <div class="button-group">
+                        <button class="btn-primary" id="submitBtn" onclick="checkAnswer()" disabled>
+                            Submit Answer
+                        </button>
+                        <button class="btn-secondary" id="nextBtn" onclick="nextQuestion()" style="display: none;">
+                            ${currentQuestion < quizData.length - 1 ? 'Next Question →' : 'See Results'}
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            updateProgress();
+            selectedAnswer = null;
+            answered = false;
+        }
+
+        function selectAnswer(index) {
+            if (answered) return;
+            
+            selectedAnswer = index;
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            document.querySelector(`[data-index="${index}"]`).classList.add('selected');
+            document.getElementById('submitBtn').disabled = false;
+        }
+
+        function checkAnswer() {
+            if (selectedAnswer === null || answered) return;
+            
+            answered = true;
+            const question = quizData[currentQuestion];
+            const isCorrect = selectedAnswer === question.correct;
+            
+            if (isCorrect) score++;
+            
+            const options = document.querySelectorAll('.option');
+            options.forEach((opt, index) => {
+                opt.classList.add('disabled');
+                if (index === question.correct) {
+                    opt.classList.add('correct');
+                } else if (index === selectedAnswer) {
+                    opt.classList.add('incorrect');
+                }
+            });
+            
+            const feedback = document.getElementById('feedback');
+            feedback.className = `feedback show ${isCorrect ? 'correct' : 'incorrect'}`;
+            feedback.innerHTML = `
+                <div class="feedback-title">${isCorrect ? '✓ Correct!' : '✗ Not quite'}</div>
+                <div class="feedback-text">${question.explanation}</div>
+            `;
+            
+            document.getElementById('submitBtn').style.display = 'none';
+            document.getElementById('nextBtn').style.display = 'block';
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            if (currentQuestion < quizData.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function updateProgress() {
+            const progress = ((currentQuestion) / quizData.length) * 100;
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = progress + '%';
+            progressBar.textContent = Math.round(progress) + '%';
+        }
+
+        function showResults() {
+            document.getElementById('quizContent').style.display = 'none';
+            const results = document.getElementById('results');
+            results.classList.add('show');
+            
+            const percentage = Math.round((score / quizData.length) * 100);
+            document.getElementById('finalScore').textContent = percentage + '%';
+            
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = '100%';
+            progressBar.textContent = '100%';
+            
+            let message = '';
+            if (percentage >= 90) {
+                message = "Outstanding! You have an excellent understanding of abstract writing. You're ready to craft compelling, effective abstracts for your own research!";
+            } else if (percentage >= 70) {
+                message = "Great job! You have a solid grasp of the key concepts. Review the questions you missed to strengthen your understanding even more.";
+            } else if (percentage >= 50) {
+                message = "Good effort! You understand some important concepts, but reviewing the material will help you master abstract writing more fully.";
+            } else {
+                message = "Keep learning! Abstract writing has many nuances. Try reviewing the material and taking the quiz again to reinforce these important concepts.";
+            }
+            
+            document.getElementById('resultsMessage').textContent = message;
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            selectedAnswer = null;
+            answered = false;
+            document.getElementById('quizContent').style.display = 'block';
+            document.getElementById('results').classList.remove('show');
+            loadQuestion();
+        }
+
+        // Initialize quiz
+        loadQuestion();
+    </script>
+</body>
+</html>
